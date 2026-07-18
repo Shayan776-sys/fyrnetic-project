@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+:root {
+  /* True monochrome, matched directly against fantasy.co's own computed
+     styles: pure black surface, pure white text, a measured mid-grey for
+     de-emphasis, and white/15% hairline borders. On the reference site,
+     color only ever shows up as decorative tint inside case-study imagery,
+     never as persistent UI chrome - so "accent" here means "white used for
+     emphasis" (buttons, hover states, focus rings), not a separate hue. */
+  --background: #000000;
+  --surface: #0d0d0d;
+  --surface-hover: #161616;
+  --foreground: #ffffff;
+  --muted: #b8b8b8;
+  --border: rgba(255, 255, 255, 0.15);
+  --accent: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --accent-foreground: #000000;
+
+  /* Typography scale (design.md: font.size.xs/sm/md/lg/xl) */
+  --fs-xs: 15px;
+  --fs-sm: 18px;
+  --fs-md: 20px;
+  --fs-lg: 50px;
+  --fs-xl: 140px;
+
+  /* Spacing scale (design.md: space.1-5; space.6-8 were extracted container
+     widths, not real spacing values, so they're not carried over) */
+  --space-1: 3px;
+  --space-2: 5px;
+  --space-3: 32px;
+  --space-4: 54px;
+  --space-5: 68px;
+
+  /* Radius + motion (design.md) */
+  --radius-xs: 10px;
+  --motion-instant: 150ms;
+  --motion-fast: 300ms;
+  --motion-normal: 650ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+
+  /* Extracted type scale, exposed as new utilities (text-scale-xl etc.) so
+     it doesn't redefine Tailwind's own text-xs/sm/lg/xl used elsewhere.
+     Tailwind v4's font-size namespace is --text-*, not --font-size-*. */
+  --text-scale-xs: var(--fs-xs);
+  --text-scale-sm: var(--fs-sm);
+  --text-scale-md: var(--fs-md);
+  --text-scale-lg: var(--fs-lg);
+  --text-scale-xl: var(--fs-xl);
+
+  --radius-scale-xs: var(--radius-xs);
+
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background: var(--color-background);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    line-height: 28px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .clip-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+@media (pointer: coarse) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto !important;
+  }
+}
