@@ -3,15 +3,19 @@ import { Container } from '@/components/common/Container';
 import { RevealOnScroll } from '@/components/animations/RevealOnScroll';
 import { contactInfo } from '@/data/contact';
 import { Button } from '@/components/ui/Button';
+import { SectionHeading } from '@/components/common/SectionHeading';
 
 export function ContactPreview() {
   return (
-    <section className="py-28 sm:py-36">
+    <section className="py-28 sm:py-36 bg-black relative z-11">
       <Container className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
         <RevealOnScroll type="fade-up" className="flex flex-col gap-6">
-          <h2 className="font-display max-w-xl text-4xl leading-tight font-medium text-balance sm:text-5xl">
+          {/* <h2 className="font-display max-w-xl text-4xl leading-tight font-medium text-balance sm:text-5xl">
             Tell us about the problem worth solving.
-          </h2>
+          </h2> */}
+          <SectionHeading
+            title='Tell us about the problem worth solving.'
+          />
           <Button href="/contact" className="w-fit">
             Start a project <ArrowUpRight size={16} strokeWidth={1.75} />
           </Button>

@@ -51,9 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Loader />
           <Navbar />
           <main className="flex-1">{children}</main>
+          <div className="from-background/20 via-background/10 pointer-events-none fixed inset-0 bg-linear-to-b to-transparent" />
+          <div className="from-background pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[60vh] bg-linear-to-t to-transparent" />
           <Footer />
-          <div className="from-background/20 via-background/10 pointer-events-none fixed inset-0 bg-gradient-to-b to-transparent" />
-          <div className="from-background pointer-events-none fixed inset-x-0 bottom-0 z-[10] h-[60vh] bg-gradient-to-t to-transparent" />
         </Providers>
       </body>
     </html>

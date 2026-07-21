@@ -34,7 +34,7 @@ export function Process() {
   }, []);
 
   return (
-    <section ref={scope} className="relative py-28 sm:py-36">
+    <section ref={scope} className="relative py-28 sm:py-36 bg-black">
       <Container className="flex flex-col gap-16 lg:flex-row lg:gap-24">
         <SectionHeading title="A process built for momentum." className="lg:max-w-sm" />
 
@@ -43,7 +43,7 @@ export function Process() {
             <div
               key={step.id}
               className={cn(
-                'border-border flex items-start gap-6 border-t py-6 transition-opacity duration-[650ms]',
+                'border-border flex items-start gap-6 border-t py-6 transition-opacity duration-650',
                 index === active ? 'opacity-100' : 'opacity-40',
               )}
             >
@@ -61,7 +61,7 @@ export function Process() {
                 </h3>
                 <p
                   className={cn(
-                    'text-muted max-w-md overflow-hidden text-sm leading-relaxed transition-all duration-[650ms]',
+                    'text-muted max-w-md overflow-hidden text-sm leading-relaxed transition-all duration-650',
                     index === active ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0',
                   )}
                 >

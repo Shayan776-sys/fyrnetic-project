@@ -7,9 +7,9 @@ import { footerData } from '@/data/footer';
 
 export function Footer() {
   return (
-    <footer className="border-border bg-surface/40 border-t">
+    <footer className="border-border bg-surface border-t z-11 relative">
       <Container className="py-20">
-        <RevealOnScroll type="fade-up" className="grid gap-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <RevealOnScroll type="fade-up" as='div' className="grid gap-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-6">
             <Logo />
             <p className="text-muted max-w-xs text-sm leading-relaxed">{footerData.tagline}</p>

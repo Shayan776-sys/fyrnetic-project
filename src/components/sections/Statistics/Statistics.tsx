@@ -58,7 +58,7 @@ function StatCounter({ value, suffix, label }: StatCounterProps) {
 
 export function Statistics() {
   return (
-    <section className="border-border bg-surface/40 border-y py-20">
+    <section className="border-border bg-surface/80 backdrop-blur-sm border-y py-20">
       <Container className="grid grid-cols-2 gap-10 sm:grid-cols-4">
         {statistics.map((stat) => (
           <StatCounter key={stat.id} value={stat.value} suffix={stat.suffix} label={stat.label} />

@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function useTextReveal() {
+export function useTextReveal(delay=0) {
     const ref = useRef<HTMLDivElement | null>(null);
 
     useLayoutEffect(() => {
@@ -22,6 +22,7 @@ export function useTextReveal() {
             filter: 'blur(18px)',
             yPercent: 30,
             willChange: 'transform, filter, opacity',
+            delay
         });
 
         const tl = gsap.timeline({
@@ -31,6 +32,7 @@ export function useTextReveal() {
                 end: 'bottom 45%',
                 scrub: true,
             },
+            delay
         });
 
         tl.to(split.chars, {
@@ -41,13 +43,14 @@ export function useTextReveal() {
                 each: 0.03,
             },
             ease: 'none',
+            delay
         });
 
         return () => {
             split.revert();
             ScrollTrigger.getAll().forEach((t) => t.kill());
         };
-    }, []);
+    }, [delay]);
 
     return ref;
 }
