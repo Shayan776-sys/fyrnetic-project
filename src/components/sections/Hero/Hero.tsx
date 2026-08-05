@@ -66,14 +66,14 @@ export function Hero() {
         <div className="from-background pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[60vh] bg-gradient-to-t to-transparent" /> */}
 
         
-        <div className="pointer-events-none absolute bottom-6 left-0 z-10 pl-6 sm:pl-8 lg:pl-12">
+        {/* <div className="pointer-events-none absolute bottom-6 left-0 z-10 pl-6 sm:pl-8 lg:pl-12">
           <span
             ref={workLabelScope}
             className="font-display text-foreground text-2xl font-medium tracking-tight sm:text-3xl"
           >
             Work
           </span>
-        </div>
+        </div> */}
 
         <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center">
           <span className="text-muted flex flex-col items-center gap-2 text-xs tracking-[0.3em] uppercase">

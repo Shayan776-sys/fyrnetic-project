@@ -3,10 +3,13 @@
 import { useLayoutEffect, useRef } from 'react';
 import SplitType from 'split-type';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { isLoaderDone, LOADER_DONE_EVENT } from '@/lib/loader';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function useTextReveal(delay=0) {
+/** `immediate` plays the reveal once on mount instead of scrubbing with scroll -
+ * use for text that's already visible in the first viewport on load. */
+export function useTextReveal(delay = 0, immediate = false) {
     const ref = useRef<HTMLDivElement | null>(null);
 
     useLayoutEffect(() => {
@@ -22,8 +25,36 @@ export function useTextReveal(delay=0) {
             filter: 'blur(18px)',
             yPercent: 30,
             willChange: 'transform, filter, opacity',
-            delay
         });
+
+        if (immediate) {
+            const play = () => {
+                gsap.to(split.chars, {
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    yPercent: 0,
+                    stagger: {
+                        each: 0.03,
+                    },
+                    duration: 1,
+                    ease: 'power2.out',
+                    delay,
+                });
+            };
+
+            // The boot loader overlay covers the first paint - starting the reveal
+            // before it clears means it finishes unseen behind the curtain.
+            if (isLoaderDone()) {
+                play();
+            } else {
+                window.addEventListener(LOADER_DONE_EVENT, play, { once: true });
+            }
+
+            return () => {
+                window.removeEventListener(LOADER_DONE_EVENT, play);
+                split.revert();
+            };
+        }
 
         const tl = gsap.timeline({
             scrollTrigger: {
@@ -50,7 +81,7 @@ export function useTextReveal(delay=0) {
             split.revert();
             ScrollTrigger.getAll().forEach((t) => t.kill());
         };
-    }, [delay]);
+    }, [delay, immediate]);
 
     return ref;
 }

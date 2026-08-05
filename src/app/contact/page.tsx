@@ -14,7 +14,22 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="relative overflow-hidden pt-40 pb-28 sm:pt-48">
-      <Container className="flex flex-col gap-16 lg:flex-row lg:gap-24">
+      <div className="fixed top-0 left-0 h-full w-full overflow-hidden">
+        <div className="absolute top-0 left-0 h-screen w-full">
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            src="/videos/contact.mp4"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+      </div>
+
+      <Container className="relative z-10 flex flex-col gap-16 lg:flex-row lg:gap-24">
         <div className="flex flex-col gap-8 lg:max-w-sm">
           <span className="text-accent text-xs font-medium tracking-[0.2em] uppercase">
             Contact

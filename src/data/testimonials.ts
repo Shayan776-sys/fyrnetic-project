@@ -30,40 +30,40 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const workItems: WorkItem[] = [
-  {
-    id: 'work-aurora',
-    title: 'Aurora Finance',
-    category: 'Brand & Web',
-    image: '/images/work/aurora.svg',
-    year: '2025',
-  },
-  {
-    id: 'work-northwind',
-    title: 'Northwind Labs',
-    category: 'Product Design',
-    image: '/images/work/northwind.svg',
-    year: '2025',
-  },
-  {
-    id: 'work-solstice',
-    title: 'Solstice Studio',
-    category: 'Motion & Identity',
-    image: '/images/work/solstice.svg',
-    year: '2024',
-  },
-  {
-    id: 'work-halcyon',
-    title: 'Halcyon Group',
-    category: 'Growth Campaign',
-    image: '/images/work/halcyon.svg',
-    year: '2024',
-  },
-  {
-    id: 'work-meridian',
-    title: 'Meridian Health',
-    category: 'Web Development',
-    image: '/images/work/meridian.svg',
-    year: '2024',
-  },
-];
+// export const workItems: WorkItem[] = [
+//   {
+//     id: 'work-aurora',
+//     title: 'Aurora Finance',
+//     category: 'Brand & Web',
+//     image: '/images/work/aurora.svg',
+//     year: '2025',
+//   },
+//   {
+//     id: 'work-northwind',
+//     title: 'Northwind Labs',
+//     category: 'Product Design',
+//     image: '/images/work/northwind.svg',
+//     year: '2025',
+//   },
+//   {
+//     id: 'work-solstice',
+//     title: 'Solstice Studio',
+//     category: 'Motion & Identity',
+//     image: '/images/work/solstice.svg',
+//     year: '2024',
+//   },
+//   {
+//     id: 'work-halcyon',
+//     title: 'Halcyon Group',
+//     category: 'Growth Campaign',
+//     image: '/images/work/halcyon.svg',
+//     year: '2024',
+//   },
+//   {
+//     id: 'work-meridian',
+//     title: 'Meridian Health',
+//     category: 'Web Development',
+//     image: '/images/work/meridian.svg',
+//     year: '2024',
+//   },
+// ];

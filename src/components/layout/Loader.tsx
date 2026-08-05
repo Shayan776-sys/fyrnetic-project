@@ -2,8 +2,7 @@
 
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
-
-const SESSION_KEY = 'fyrnetic:has-loaded';
+import { LOADER_DONE_EVENT, LOADER_SESSION_KEY } from '@/lib/loader';
 
 export function Loader() {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -13,14 +12,16 @@ export function Loader() {
     const overlay = overlayRef.current;
     if (!overlay) return;
 
-    if (sessionStorage.getItem(SESSION_KEY)) {
+    if (sessionStorage.getItem(LOADER_SESSION_KEY)) {
       overlay.style.display = 'none';
+      window.dispatchEvent(new Event(LOADER_DONE_EVENT));
       return;
     }
 
     if (prefersReducedMotion()) {
       overlay.style.display = 'none';
-      sessionStorage.setItem(SESSION_KEY, '1');
+      sessionStorage.setItem(LOADER_SESSION_KEY, '1');
+      window.dispatchEvent(new Event(LOADER_DONE_EVENT));
       return;
     }
 
@@ -30,7 +31,8 @@ export function Loader() {
       onComplete: () => {
         document.body.style.overflow = '';
         overlay.style.display = 'none';
-        sessionStorage.setItem(SESSION_KEY, '1');
+        sessionStorage.setItem(LOADER_SESSION_KEY, '1');
+        window.dispatchEvent(new Event(LOADER_DONE_EVENT));
       },
     });
 

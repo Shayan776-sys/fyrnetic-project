@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
-import { workItems } from '@/data/testimonials';
+// import { workItems } from '@/data/testimonials';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Container } from '@/components/common/Container';
 import { useGsapContext } from '@/hooks/useGsapContext';
@@ -54,7 +54,7 @@ export function FeaturedWork() {
         </span>
       </Container>
 
-      <div className="overflow-hidden pl-6 sm:pl-8 lg:pl-12">
+      {/* <div className="overflow-hidden pl-6 sm:pl-8 lg:pl-12">
         <div data-horizontal-track className="flex w-max cursor-grab gap-6 active:cursor-grabbing">
           {workItems.map((item, i) => (
             <RevealOnScroll key={item.id} as="div" delay={1} stagger={i}>
@@ -83,7 +83,7 @@ export function FeaturedWork() {
           ))}
           <div className="w-6 flex-none sm:w-8 lg:w-12" />
         </div>
-      </div>
+      </div> */}
 
     </section>
   );

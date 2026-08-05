@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { workItems } from '@/data/testimonials';
 import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { RevealOnScroll } from '@/components/animations/RevealOnScroll';
@@ -19,7 +18,7 @@ export function WorkGrid({ showHeading = true }: WorkGridProps) {
             description="A look at the brands, products, and platforms we've helped shape."
           />
         )}
-
+{/* 
         <RevealOnScroll group className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {workItems.map((item) => (
             <div
@@ -44,7 +43,7 @@ export function WorkGrid({ showHeading = true }: WorkGridProps) {
               </div>
             </div>
           ))}
-        </RevealOnScroll>
+        </RevealOnScroll> */}
       </Container>
     </section>
   );
